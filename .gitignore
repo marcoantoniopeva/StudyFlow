@@ -41,3 +41,9 @@ app-example
 # generated native folders
 /ios
 /android
+
+#ignora estos 2 arvhivos que son key
+utils/sendEmail.ts
+supabaseClient.js
+.env
+.env.local

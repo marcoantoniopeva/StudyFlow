@@ -1,35 +1,80 @@
 import { Tabs } from 'expo-router';
-import React from 'react';
-
-import { HapticTab } from '@/components/haptic-tab';
-import { IconSymbol } from '@/components/ui/icon-symbol';
-import { Colors } from '@/constants/theme';
-import { useColorScheme } from '@/hooks/use-color-scheme';
+import { Image, StyleSheet } from 'react-native';
 
 export default function TabLayout() {
-  const colorScheme = useColorScheme();
-
   return (
     <Tabs
       screenOptions={{
-        tabBarActiveTintColor: Colors[colorScheme ?? 'light'].tint,
         headerShown: false,
-        tabBarButton: HapticTab,
-      }}>
+        tabBarStyle: {
+          backgroundColor: '#000',
+          borderTopWidth: 0,
+          height: 65,
+          paddingBottom: 10,
+        },
+        tabBarActiveTintColor: '#FFF',
+        tabBarInactiveTintColor: '#666',
+      }}
+    >
       <Tabs.Screen
         name="index"
         options={{
-          title: 'Home',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="house.fill" color={color} />,
+          title: 'Inicio',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../assets/images/home.png')} style={[styles.icon, { tintColor: color }]} />
+          ),
         }}
       />
       <Tabs.Screen
-        name="explore"
+        name="amigos"
         options={{
-          title: 'Explore',
-          tabBarIcon: ({ color }) => <IconSymbol size={28} name="paperplane.fill" color={color} />,
+          title: 'Amigos',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../assets/images/amigos.png')} style={[styles.icon, { tintColor: color }]} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="create"
+        options={{
+          title: '',
+          tabBarIcon: () => (
+            <Image source={require('../../assets/images/publicar.png')} style={{ width: 45, height: 45 }} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="mensajes"
+        options={{
+          title: 'Mensajes',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../assets/images/mensajes.png')} style={[styles.icon, { tintColor: color }]} />
+          ),
+        }}
+      />
+      <Tabs.Screen
+        name="perfil"
+        options={{
+          title: 'Perfil',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../assets/images/perfil.png')} style={[styles.icon, { tintColor: color }]} />
+          ),
+        }}
+      />
+      {/* NUEVO: Calendario como sexta pestaña */}
+      <Tabs.Screen
+        name="calendario"
+        options={{
+          title: 'Calendario',
+          tabBarIcon: ({ color }) => (
+            <Image source={require('../../assets/images/calendario-tareas.png')} style={[styles.icon, { tintColor: color }]} />
+          ),
         }}
       />
     </Tabs>
   );
 }
+
+const styles = StyleSheet.create({
+  icon: { width: 24, height: 24 },
+});
